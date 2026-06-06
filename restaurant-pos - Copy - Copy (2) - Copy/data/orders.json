@@ -1,0 +1,48 @@
+[
+  {
+    "cash": 0,
+    "change": 0,
+    "changeGiven": false,
+    "id": 2,
+    "items": [
+      {
+        "name": "Pork Sisig Meal",
+        "price": 148,
+        "qty": 5,
+        "rice": "UNLI RICE",
+        "type": "DINE IN",
+        "discounted": false
+      }
+    ],
+    "total": "740.00",
+    "cashier": "ADMIN",
+    "status": "PENDING",
+    "discountType": "",
+    "seniorName": "",
+    "seniorId": "",
+    "time": "5/27/2026, 4:50:26 PM"
+  },
+  {
+    "cash": 0,
+    "change": 0,
+    "changeGiven": false,
+    "id": 1,
+    "items": [
+      {
+        "name": "Chicken Inasal Legs",
+        "price": 138,
+        "qty": 5,
+        "rice": "UNLI RICE",
+        "type": "DINE IN",
+        "discounted": false
+      }
+    ],
+    "total": "690.00",
+    "cashier": "ADMIN",
+    "status": "PENDING",
+    "discountType": "",
+    "seniorName": "",
+    "seniorId": "",
+    "time": "5/27/2026, 4:51:00 PM"
+  }
+]

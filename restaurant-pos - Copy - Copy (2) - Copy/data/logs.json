@@ -1,0 +1,67 @@
+[
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 11:25:59 AM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 12:40:51 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 12:40:53 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 1:07:49 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 2:04:21 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 2:53:11 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 3:00:44 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 4:34:17 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 4:35:06 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/26/2026, 4:35:11 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/26/2026, 4:50:10 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 5:32:39 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/26/2026, 5:34:37 PM"
+  }
+]

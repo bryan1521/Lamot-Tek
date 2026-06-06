@@ -1,0 +1,96 @@
+{
+  "menu": [
+    {
+      "name": "asdsad",
+      "price": 1231231,
+      "category": "chicken",
+      "serving": "withrice",
+      "alaCarte": false,
+      "image": ""
+    }
+  ],
+  "orders": [
+    {
+      "id": 23,
+      "items": [
+        {
+          "name": "legs",
+          "price": 138,
+          "qty": 1,
+          "rice": "UNLI RICE",
+          "type": "DINE IN",
+          "discounted": true
+        }
+      ],
+      "total": "110.40",
+      "cashier": "bryan",
+      "status": "DONE",
+      "discountType": "SENIOR/PWD",
+      "seniorName": "asdsa",
+      "seniorId": "d12312",
+      "time": "5/25/2026, 4:31:05 PM"
+    },
+    {
+      "id": 24,
+      "items": [
+        {
+          "name": "legs",
+          "price": 138,
+          "qty": 1,
+          "rice": "UNLI RICE",
+          "type": "DINE IN",
+          "discounted": false
+        }
+      ],
+      "total": "138.00",
+      "cashier": "bryan",
+      "status": "DONE",
+      "discountType": "",
+      "seniorName": "1231",
+      "seniorId": "123123",
+      "time": "5/25/2026, 4:32:35 PM"
+    },
+    {
+      "id": 34,
+      "items": [
+        {
+          "name": "asdsad",
+          "price": 1231231,
+          "qty": 5,
+          "rice": "UNLI RICE",
+          "type": "DINE IN",
+          "discounted": true
+        }
+      ],
+      "total": "5909908.80",
+      "cashier": "bbb",
+      "status": "PENDING",
+      "discountType": "SENIOR/PWD",
+      "seniorName": "asdasd",
+      "seniorId": "12312312312",
+      "time": "5/25/2026, 5:42:15 PM"
+    }
+  ],
+  "cashiers": [
+    {
+      "name": "bryan",
+      "username": "bryan",
+      "password": "123456"
+    },
+    {
+      "name": "marc",
+      "username": "marc",
+      "password": "123456"
+    },
+    {
+      "name": "bryan1",
+      "username": "bryan1",
+      "password": "123456"
+    },
+    {
+      "name": "bbb",
+      "username": "bbb1",
+      "password": "123456"
+    }
+  ]
+}

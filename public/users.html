@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Users - Cashier Manager</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+
+input, button{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+button{
+background:#d6001c;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+td, th{
+border:1px solid #ddd;
+padding:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Cashier Accounts</h2>
+
+<input id="name" placeholder="Name">
+<input id="username" placeholder="Username">
+<input id="password" placeholder="Password">
+
+<button onclick="addCashier()">ADD CASHIER</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody id="userTable"></tbody>
+</table>
+
+</div>
+
+<script>
+
+let cashierAccounts = [];
+
+/* LOAD USERS */
+
+async function getUsers(){
+
+try{
+
+const response = await fetch("/cashiers");
+return await response.json();
+
+}catch(error){
+
+console.log(error);
+return [];
+
+}
+
+}
+
+/* SAVE USERS */
+
+async function saveUsers(){
+
+await fetch("/save-cashiers",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(cashierAccounts)
+});
+
+}
+
+/* ADD CASHIER */
+
+async function addCashier(){
+
+let name = document.getElementById("name").value.trim();
+let username = document.getElementById("username").value.trim();
+let password = document.getElementById("password").value.trim();
+
+if(!name || !username || !password){
+
+alert("Complete all fields");
+return;
+
+}
+
+cashierAccounts.push({
+name,
+username,
+password
+});
+
+await saveUsers();
+
+alert("CASHIER ADDED");
+
+document.getElementById("name").value = "";
+document.getElementById("username").value = "";
+document.getElementById("password").value = "";
+
+loadUsers();
+
+}
+
+/* RENDER */
+
+async function loadUsers(){
+
+cashierAccounts = await getUsers();
+
+let html = "";
+
+cashierAccounts.forEach(u=>{
+
+html += `
+<tr>
+<td>${u.name}</td>
+<td>${u.username}</td>
+<td>${u.password}</td>
+</tr>
+`;
+
+});
+
+document.getElementById("userTable").innerHTML = html;
+
+}
+
+/* START */
+
+window.onload = loadUsers;
+
+</script>
+
+</body>
+</html>

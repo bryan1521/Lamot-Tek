@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Cashier Logs</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    padding:20px;
+}
+
+/* HEADER */
+
+.header{
+    background:#d6001c;
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:32px;
+}
+
+/* MAIN */
+
+.container{
+    display:flex;
+    gap:20px;
+}
+
+/* CASHIER CATEGORY */
+
+.cashier-list{
+    width:30%;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    height:80vh;
+    overflow:auto;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.cashier-title{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#d6001c;
+    font-weight:bold;
+}
+
+.cashier-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#d6001c;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    margin-bottom:10px;
+    cursor:pointer;
+    text-align:left;
+    transition:0.2s;
+}
+
+.cashier-btn:hover{
+    background:#aa0015;
+    transform:scale(1.02);
+}
+
+/* LOGS SECTION */
+
+.logs-section{
+    width:70%;
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    height:80vh;
+    overflow:auto;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.logs-title{
+    font-size:28px;
+    font-weight:bold;
+    color:#d6001c;
+    margin-bottom:20px;
+}
+
+/* LOG CARD */
+
+.log{
+    border-bottom:1px solid #ddd;
+    padding:15px 0;
+}
+
+.log:last-child{
+    border:none;
+}
+
+.action{
+    font-size:22px;
+    font-weight:bold;
+}
+
+.login{
+    color:#00a651;
+}
+
+.logout{
+    color:#ff3b30;
+}
+
+.time{
+    margin-top:5px;
+    color:gray;
+    font-size:16px;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    color:gray;
+    padding:30px;
+    font-size:18px;
+}
+
+/* CLEAR BUTTON */
+
+.clear-btn{
+    margin-top:20px;
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#ff3b30;
+    color:white;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.clear-btn:hover{
+    background:#d60000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>
+🧾 CASHIER LOGS
+</h1>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<!-- CASHIER NAMES -->
+
+<div class="cashier-list">
+
+<div class="cashier-title">
+
+CASHIERS
+
+</div>
+
+<div id="cashierNames">
+
+</div>
+
+<button class="clear-btn"
+onclick="clearLogs()">
+
+CLEAR ALL LOGS
+
+</button>
+
+</div>
+
+<!-- LOGS -->
+
+<div class="logs-section">
+
+<div class="logs-title"
+id="logsTitle">
+
+SELECT CASHIER
+
+</div>
+
+<div id="logsContainer">
+
+<div class="empty">
+
+NO LOGS
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// GET LOGS
+
+let logs = JSON.parse(
+
+localStorage.getItem(
+"cashierLogs"
+)
+
+) || [];
+
+// RENDER CASHIER NAMES
+
+function renderCashierNames(){
+
+let cashierNames = [];
+
+// UNANG NAG LOGIN NASA TAAS
+
+logs.forEach(log=>{
+
+if(
+log.action === "LOGIN" &&
+!cashierNames.includes(log.cashier)
+){
+
+cashierNames.push(log.cashier);
+
+}
+
+});
+
+let html = "";
+
+if(cashierNames.length === 0){
+
+html = `
+
+<div class="empty">
+
+NO CASHIERS
+
+</div>
+
+`;
+
+}
+
+cashierNames.forEach(name=>{
+
+html += `
+
+<button class="cashier-btn"
+onclick="showCashierLogs('${name}')">
+
+${name}
+
+</button>
+
+`;
+
+});
+
+document.getElementById(
+"cashierNames"
+).innerHTML = html;
+
+}
+
+// SHOW CASHIER LOGS
+
+function showCashierLogs(name){
+
+document.getElementById(
+"logsTitle"
+).innerText =
+name + " LOGS";
+
+let html = "";
+
+const filteredLogs = logs.filter(log=>
+
+log.cashier === name
+
+);
+
+if(filteredLogs.length === 0){
+
+html = `
+
+<div class="empty">
+
+NO LOGS FOUND
+
+</div>
+
+`;
+
+}
+
+filteredLogs.reverse().forEach(log=>{
+
+html += `
+
+<div class="log">
+
+<div class="action
+${log.action === 'LOGIN'
+? 'login'
+: 'logout'}">
+
+${log.action}
+
+</div>
+
+<div class="time">
+
+${log.time}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById(
+"logsContainer"
+).innerHTML = html;
+
+}
+
+// CLEAR LOGS
+
+function clearLogs(){
+
+if(confirm(
+"CLEAR ALL LOGS?"
+)){
+
+localStorage.removeItem(
+"cashierLogs"
+);
+
+location.reload();
+
+}
+
+}
+
+// LOAD
+
+renderCashierNames();
+
+</script>
+
+</body>
+
+</html>

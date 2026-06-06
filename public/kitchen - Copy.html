@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KITCHEN DISPLAY</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Arial;
+background:#1e1e1e;
+color:white;
+}
+
+/* HEADER */
+.header{
+background:#d6001c;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:24px;
+font-weight:bold;
+}
+
+.clock{font-size:18px;}
+
+/* BUTTONS */
+.page-btn{
+padding:8px 12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+background:#444;
+color:white;
+margin-right:5px;
+}
+
+.page-btn.active{
+background:#00a651;
+}
+
+/* LAYOUT */
+.wrapper{
+padding:20px;
+}
+
+/* ORDER */
+.order{
+background:white;
+color:black;
+padding:15px;
+border-radius:15px;
+margin-bottom:15px;
+border-left:10px solid orange;
+}
+
+.order.served{
+border-left:10px solid #00a651;
+opacity:0.9;
+}
+
+.item{
+font-size:14px;
+border-bottom:1px solid #ddd;
+padding:5px 0;
+}
+
+.total{
+margin-top:10px;
+font-weight:bold;
+color:#00a651;
+}
+
+.time{font-size:12px;color:gray;margin-top:5px;}
+
+.waiting{
+margin-top:8px;
+padding:6px;
+border-radius:8px;
+text-align:center;
+font-weight:bold;
+}
+
+.normal{background:#00a651;color:white;}
+.warning{background:orange;color:black;}
+.urgent{background:#d6001c;color:white;}
+
+.done-btn{
+width:100%;
+margin-top:10px;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#00a651;
+color:white;
+cursor:pointer;
+}
+
+.section-title{
+font-size:22px;
+margin-bottom:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+
+<div>🍽️ KITCHEN DISPLAY</div>
+<button onclick="goFullScreen()" class="page-btn">
+FULL SCREEN
+</button>
+<div style="display:flex;align-items:center;gap:10px;">
+<button class="page-btn" onclick="showPage(1)">PAGE 1</button>
+<button class="page-btn" onclick="showPage(2)">PAGE 2</button>
+<div class="clock" id="clock">--:--:--</div>
+</div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="wrapper">
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+/* ================= CLOCK ================= */
+setInterval(()=>{
+document.getElementById("clock").innerText =
+new Date().toLocaleTimeString();
+},1000);
+
+/* ================= SOUND ================= */
+const sound = new Audio("/notification.mp3");
+sound.volume = 1;
+
+let lastIds = [];
+let soundUnlocked = false;
+
+/* unlock sound */
+document.addEventListener("click", ()=>{
+if(!soundUnlocked){
+sound.play().then(()=>{
+sound.pause();
+sound.currentTime = 0;
+soundUnlocked = true;
+});
+}
+});
+
+/* ================= PAGE ================= */
+let currentPage = 1;
+
+function showPage(p){
+currentPage = p;
+document.querySelectorAll(".page-btn").forEach((b,i)=>{
+b.classList.remove("active");
+if(i === p-1) b.classList.add("active");
+});
+load();
+}
+
+/* ================= WAIT TIME ================= */
+function waitTime(orderTime, servedAt){
+const start = new Date(orderTime);
+const end = servedAt ? new Date(servedAt) : new Date();
+
+const min = Math.floor((end-start)/60000);
+
+let cls = "normal";
+if(min >= 10) cls="urgent";
+else if(min >= 5) cls="warning";
+
+return {min, cls};
+}
+
+/* ================= LOAD ================= */
+async function load(){
+
+const res = await fetch("/orders");
+const data = await res.json();
+
+/* SOUND CHECK */
+const ids = data.map(o=>o.id);
+
+const newOrder =
+ids.length > lastIds.length ||
+ids.some(id=>!lastIds.includes(id));
+
+if(newOrder && lastIds.length !== 0){
+sound.currentTime = 0;
+sound.play().catch(()=>{});
+}
+
+lastIds = ids;
+
+/* FILTER */
+const today = new Date().toLocaleDateString();
+const orders = data.filter(o => o.time?.includes(today));
+
+const preparing = orders.filter(o=>o.status !== "DONE");
+const served = orders.filter(o=>o.status === "DONE");
+
+/* ================= PAGE 1 ================= */
+let html = "";
+
+if(currentPage === 1){
+
+html += `<div class="section-title">PREPARING</div>`;
+
+if(preparing.length === 0){
+html += `<div>No Preparing Orders</div>`;
+}else{
+
+preparing.slice().reverse().forEach(o=>{
+
+const type = o.items?.[0]?.type || "DINE IN";
+const wait = waitTime(o.time);
+
+html += `
+<div class="order">
+
+<h3>Order #${o.id}</h3>
+${o.edited ? `
+<div style="
+background:#ffcc00;
+color:black;
+padding:5px;
+border-radius:5px;
+margin:5px 0;
+font-weight:bold;
+text-align:center;
+">
+✏️ ORDER EDITED
+</div>
+` : ""}
+<div>${o.cashier || "UNKNOWN"}</div>
+<div>${type}</div>
+
+${(o.items||[]).map(i=>`
+<div class="item">${i.name} x${i.qty}</div>
+`).join("")}
+
+<div class="total">₱${o.total}</div>
+<div class="time">${o.time}</div>
+
+<div class="waiting ${wait.cls}">
+Waiting: ${wait.min} min
+</div>
+
+<button class="done-btn" onclick="done(${o.id})">
+READY TO SERVE
+</button>
+
+</div>
+`;
+});
+}
+
+}
+
+/* ================= PAGE 2 ================= */
+else{
+
+html += `<div class="section-title">SERVED</div>`;
+
+if(served.length === 0){
+html += `<div>No Served Orders</div>`;
+}else{
+
+served.slice().reverse().forEach(o=>{
+
+const wait = waitTime(o.time, o.servedAt);
+
+html += `
+<div class="order served">
+
+<h3>Order #${o.id}</h3>
+<div>${o.cashier || "UNKNOWN"}</div>
+
+${(o.items||[]).map(i=>`
+<div class="item">${i.name} x${i.qty}</div>
+`).join("")}
+
+<div class="total">₱${o.total}</div>
+<div class="time">${o.time}</div>
+
+<div class="waiting ${wait.cls}">
+Finished in ${wait.min} min
+</div>
+
+</div>
+`;
+});
+}
+}
+
+/* RENDER */
+document.getElementById("content").innerHTML = html;
+
+}
+
+/* ================= DONE ================= */
+async function done(id){
+
+const res = await fetch("/orders");
+let data = await res.json();
+
+data = data.map(o=>{
+if(o.id === id){
+o.status = "DONE";
+o.servedAt = new Date().toISOString();
+}
+return o;
+});
+
+await fetch("/save-orders",{
+method:"POST",
+headers:{ "Content-Type":"application/json" },
+body: JSON.stringify(data)
+});
+
+load();
+}
+
+/* ================= START ================= */
+showPage(1);
+load();
+setInterval(load,2000);
+
+function goFullScreen(){
+const elem = document.documentElement;
+
+if (elem.requestFullscreen) {
+elem.requestFullscreen();
+} 
+else if (elem.webkitRequestFullscreen) {
+elem.webkitRequestFullscreen();
+} 
+else if (elem.msRequestFullscreen) {
+elem.msRequestFullscreen();
+}
+}
+</script>
+
+</body>
+</html>

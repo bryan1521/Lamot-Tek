@@ -1,0 +1,202 @@
+[
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 11:25:59 AM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 12:40:51 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 12:40:53 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 1:07:49 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 2:04:21 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 2:53:11 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 3:00:44 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/26/2026, 4:34:17 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 4:35:06 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/26/2026, 4:35:11 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/26/2026, 4:50:10 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGOUT",
+    "time": "5/26/2026, 5:32:39 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/26/2026, 5:34:37 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGOUT",
+    "time": "5/27/2026, 9:20:32 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/27/2026, 9:20:37 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/28/2026, 5:41:53 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/28/2026, 6:13:08 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/30/2026, 3:00:50 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/30/2026, 4:35:46 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGOUT",
+    "time": "5/30/2026, 4:49:09 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/30/2026, 4:49:14 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/30/2026, 5:26:40 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/30/2026, 5:26:45 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/30/2026, 7:17:38 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/30/2026, 7:17:58 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/30/2026, 10:57:51 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/30/2026, 10:58:00 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "5/31/2026, 4:22:25 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "5/31/2026, 6:31:34 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "5/31/2026, 6:31:39 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:20:04 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:20:22 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:23:28 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:28:03 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:29:18 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:30:43 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:47:24 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGOUT",
+    "time": "6/2/2026, 6:47:44 PM"
+  },
+  {
+    "cashier": "ADMIN",
+    "action": "LOGIN",
+    "time": "6/2/2026, 6:47:52 PM"
+  },
+  {
+    "cashier": "bryan",
+    "action": "LOGIN",
+    "time": "6/3/2026, 3:14:34 PM"
+  }
+]

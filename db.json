@@ -1,0 +1,347 @@
+{
+  "orders": [
+    {
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chicken Legs",
+          "price": 138,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Wings",
+          "price": 120,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Breast",
+          "price": 150,
+          "qty": 1
+        }
+      ],
+      "total": 408,
+      "status": "DONE",
+      "time": "5/21/2026, 11:49:20 AM",
+      "id": 1779335360775
+    },
+    {
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chicken Legs",
+          "price": 138,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Wings",
+          "price": 120,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Breast",
+          "price": 150,
+          "qty": 1
+        }
+      ],
+      "total": 408,
+      "status": "DONE",
+      "time": "5/21/2026, 11:51:20 AM",
+      "id": 1779335480413
+    },
+    {
+      "branch": "Main Branch",
+      "type": "DINE IN",
+      "items": [
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 3
+        }
+      ],
+      "total": 255,
+      "time": "5/21/2026, 11:59:38 AM",
+      "id": 1779335978425,
+      "status": "DONE"
+    },
+    {
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chickenjoy",
+          "price": 95,
+          "qty": 4,
+          "type": "DINE IN"
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 5,
+          "type": "TAKE OUT"
+        }
+      ],
+      "total": 805,
+      "status": "DONE",
+      "time": "5/21/2026, 12:08:17 PM",
+      "id": 1779336497282
+    },
+    {
+      "orderNumber": "#1",
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 1,
+          "type": "DINE IN"
+        }
+      ],
+      "total": 68,
+      "seniorDiscount": true,
+      "seniorName": "asdasd",
+      "seniorId": "123",
+      "cash": "1000",
+      "change": "₱932.00",
+      "status": "DONE",
+      "time": "5/21/2026, 12:17:22 PM",
+      "id": 1779337042621
+    },
+    {
+      "orderNumber": "#2",
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chickenjoy",
+          "price": 95,
+          "qty": 20,
+          "type": "DINE IN",
+          "discounted": false
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 15,
+          "type": "TAKE OUT",
+          "discounted": false
+        }
+      ],
+      "total": 3175,
+      "seniorDiscount": false,
+      "seniorName": "",
+      "seniorId": "",
+      "cash": "5000",
+      "change": "₱1825.00",
+      "status": "DONE",
+      "time": "5/21/2026, 12:19:09 PM",
+      "id": 1779337149530
+    },
+    {
+      "orderNumber": "#3",
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chickenjoy",
+          "price": 95,
+          "qty": 20,
+          "type": "DINE IN",
+          "discounted": true
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 1,
+          "type": "TAKE OUT",
+          "discounted": false
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 100,
+          "type": "DINE IN",
+          "discounted": false
+        }
+      ],
+      "total": 10105,
+      "seniorDiscount": true,
+      "seniorName": "asdsada",
+      "seniorId": "1231231",
+      "cash": "11000",
+      "change": "₱895.00",
+      "status": "DONE",
+      "time": "5/21/2026, 12:21:21 PM",
+      "id": 1779337281355
+    }
+  ],
+  "sales": [
+    {
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chicken Legs",
+          "price": 138,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Wings",
+          "price": 120,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Breast",
+          "price": 150,
+          "qty": 1
+        }
+      ],
+      "total": 408,
+      "status": "PENDING",
+      "time": "5/21/2026, 11:49:20 AM",
+      "id": 1779335360775
+    },
+    {
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chicken Legs",
+          "price": 138,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Wings",
+          "price": 120,
+          "qty": 1
+        },
+        {
+          "name": "Chicken Breast",
+          "price": 150,
+          "qty": 1
+        }
+      ],
+      "total": 408,
+      "status": "PENDING",
+      "time": "5/21/2026, 11:51:20 AM",
+      "id": 1779335480413
+    },
+    {
+      "branch": "Main Branch",
+      "type": "DINE IN",
+      "items": [
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 3
+        }
+      ],
+      "total": 255,
+      "time": "5/21/2026, 11:59:38 AM",
+      "id": 1779335978425,
+      "status": "PENDING"
+    },
+    {
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chickenjoy",
+          "price": 95,
+          "qty": 4,
+          "type": "DINE IN"
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 5,
+          "type": "TAKE OUT"
+        }
+      ],
+      "total": 805,
+      "status": "PENDING",
+      "time": "5/21/2026, 12:08:17 PM",
+      "id": 1779336497282
+    },
+    {
+      "orderNumber": "#1",
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 1,
+          "type": "DINE IN"
+        }
+      ],
+      "total": 68,
+      "seniorDiscount": true,
+      "seniorName": "asdasd",
+      "seniorId": "123",
+      "cash": "1000",
+      "change": "₱932.00",
+      "status": "PENDING",
+      "time": "5/21/2026, 12:17:22 PM",
+      "id": 1779337042621
+    },
+    {
+      "orderNumber": "#2",
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chickenjoy",
+          "price": 95,
+          "qty": 20,
+          "type": "DINE IN",
+          "discounted": false
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 15,
+          "type": "TAKE OUT",
+          "discounted": false
+        }
+      ],
+      "total": 3175,
+      "seniorDiscount": false,
+      "seniorName": "",
+      "seniorId": "",
+      "cash": "5000",
+      "change": "₱1825.00",
+      "status": "PENDING",
+      "time": "5/21/2026, 12:19:09 PM",
+      "id": 1779337149530
+    },
+    {
+      "orderNumber": "#3",
+      "branch": "Main Branch",
+      "items": [
+        {
+          "name": "Chickenjoy",
+          "price": 95,
+          "qty": 20,
+          "type": "DINE IN",
+          "discounted": true
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 1,
+          "type": "TAKE OUT",
+          "discounted": false
+        },
+        {
+          "name": "Burger Steak",
+          "price": 85,
+          "qty": 100,
+          "type": "DINE IN",
+          "discounted": false
+        }
+      ],
+      "total": 10105,
+      "seniorDiscount": true,
+      "seniorName": "asdsada",
+      "seniorId": "1231231",
+      "cash": "11000",
+      "change": "₱895.00",
+      "status": "PENDING",
+      "time": "5/21/2026, 12:21:21 PM",
+      "id": 1779337281355
+    }
+  ],
+  "stock": {}
+}

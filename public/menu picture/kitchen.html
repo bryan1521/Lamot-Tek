@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>LAMOT-TEK KITCHEN DISPLAY</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+background:#1e1e1e;
+color:white;
+}
+
+/* HEADER */
+
+.header{
+background:#d6001c;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:30px;
+font-weight:bold;
+}
+
+.clock{
+font-size:22px;
+}
+
+/* MAIN */
+
+.wrapper{
+display:flex;
+gap:20px;
+padding:20px;
+}
+
+/* CATEGORY */
+
+.section{
+flex:1;
+background:#2b2b2b;
+border-radius:15px;
+padding:15px;
+min-height:85vh;
+}
+
+.section-title{
+font-size:28px;
+margin-bottom:20px;
+text-align:center;
+padding:10px;
+border-radius:10px;
+}
+
+.preparing-title{
+background:orange;
+color:black;
+}
+
+.served-title{
+background:#00a651;
+}
+
+/* ORDERS */
+
+.orders{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* CARD */
+
+.order{
+background:white;
+color:black;
+border-radius:18px;
+padding:20px;
+border-left:12px solid orange;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.order.served{
+border-left:12px solid #00a651;
+}
+
+.order h2{
+margin-bottom:10px;
+color:#d6001c;
+}
+
+/* TYPE */
+
+.type{
+display:inline-block;
+padding:6px 14px;
+border-radius:6px;
+color:white;
+font-size:14px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.dine{
+background:#00a651;
+}
+
+.take{
+background:#d6001c;
+}
+
+/* CASHIER */
+
+.cashier{
+margin-bottom:15px;
+font-size:16px;
+font-weight:bold;
+color:#222;
+}
+
+/* ITEMS */
+
+.item{
+padding:10px 0;
+border-bottom:1px solid #ddd;
+font-size:18px;
+}
+
+/* TOTAL */
+
+.total{
+margin-top:15px;
+font-size:24px;
+color:#00a651;
+font-weight:bold;
+}
+
+/* TIME */
+
+.time{
+margin-top:10px;
+color:gray;
+font-size:14px;
+}
+
+/* BUTTON */
+
+.done-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#00a651;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.done-btn:hover{
+opacity:0.9;
+}
+
+/* EMPTY */
+
+.empty{
+text-align:center;
+font-size:24px;
+margin-top:50px;
+color:#bbb;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div>
+🍽️ LAMOT-TEK KITCHEN DISPLAY
+</div>
+
+<div class="clock"
+id="clock">
+--:--:--
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="wrapper">
+
+<!-- PREPARING -->
+
+<div class="section">
+
+<div class="section-title preparing-title">
+PREPARING
+</div>
+
+<div class="orders"
+id="preparingOrders">
+
+<div class="empty">
+NO PREPARING ORDERS
+</div>
+
+</div>
+
+</div>
+
+<!-- SERVED -->
+
+<div class="section">
+
+<div class="section-title served-title">
+SERVED
+</div>
+
+<div class="orders"
+id="servedOrders">
+
+<div class="empty">
+NO SERVED ORDERS
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+// CLOCK
+
+function updateClock(){
+
+document.getElementById(
+"clock"
+).innerText =
+new Date().toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+// LOAD ORDERS
+
+async function loadOrders(){
+
+try{
+
+const response =
+await fetch("/data");
+
+const data =
+await response.json();
+
+let orders = [];
+
+if(Array.isArray(data)){
+
+orders = data;
+
+}
+
+else if(data.orders){
+
+orders = data.orders;
+
+}
+
+let preparingHTML = "";
+let servedHTML = "";
+
+// PREPARING
+
+const preparing =
+orders.filter(order=>
+
+order.status !== "DONE"
+
+);
+
+// SERVED
+
+const served =
+orders.filter(order=>
+
+order.status === "DONE"
+
+);
+
+// PREPARING DISPLAY
+
+if(preparing.length === 0){
+
+preparingHTML = `
+
+<div class="empty">
+NO PREPARING ORDERS
+</div>
+
+`;
+
+}
+
+else{
+
+preparing.reverse().forEach(order=>{
+
+let orderType =
+order.type || "DINE IN";
+
+let typeClass =
+orderType === "TAKE OUT"
+? "take"
+: "dine";
+
+preparingHTML += `
+
+<div class="order">
+
+<h2>
+Order #${order.id}
+</h2>
+
+<div class="cashier">
+Cashier:
+${order.cashier || "UNKNOWN"}
+</div>
+
+<div class="type ${typeClass}">
+${orderType}
+</div>
+
+${order.items.map(item=>`
+
+<div class="item">
+
+${item.name}
+
+<br>
+
+Qty:
+${item.qty}
+
+<br>
+
+Rice:
+${item.rice || "NO RICE"}
+
+</div>
+
+`).join("")}
+
+<div class="total">
+₱${order.total}
+</div>
+
+<div class="time">
+${order.time}
+</div>
+
+<button
+class="done-btn"
+onclick="markDone(${order.id})">
+
+SERVED
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+// SERVED DISPLAY
+
+if(served.length === 0){
+
+servedHTML = `
+
+<div class="empty">
+NO SERVED ORDERS
+</div>
+
+`;
+
+}
+
+else{
+
+served.reverse().forEach(order=>{
+
+let orderType =
+order.type || "DINE IN";
+
+let typeClass =
+orderType === "TAKE OUT"
+? "take"
+: "dine";
+
+servedHTML += `
+
+<div class="order served">
+
+<h2>
+Order #${order.id}
+</h2>
+
+<div class="cashier">
+Cashier:
+${order.cashier || "UNKNOWN"}
+</div>
+
+<div class="type ${typeClass}">
+${orderType}
+</div>
+
+${order.items.map(item=>`
+
+<div class="item">
+
+${item.name}
+
+<br>
+
+Qty:
+${item.qty}
+
+<br>
+
+Rice:
+${item.rice || "NO RICE"}
+
+</div>
+
+`).join("")}
+
+<div class="total">
+₱${order.total}
+</div>
+
+<div class="time">
+${order.time}
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById(
+"preparingOrders"
+).innerHTML = preparingHTML;
+
+document.getElementById(
+"servedOrders"
+).innerHTML = servedHTML;
+
+}
+
+catch(error){
+
+console.log(error);
+
+document.getElementById(
+"preparingOrders"
+).innerHTML = `
+
+<div class="empty">
+SERVER ERROR
+</div>
+
+`;
+
+}
+
+}
+
+// MARK DONE
+
+async function markDone(id){
+
+try{
+
+await fetch("/order-status",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+orderId:id,
+status:"DONE"
+
+})
+
+});
+
+loadOrders();
+
+}
+
+catch(error){
+
+alert(
+"FAILED TO UPDATE ORDER"
+);
+
+}
+
+}
+
+// AUTO REFRESH
+
+loadOrders();
+
+setInterval(loadOrders,2000);
+
+</script>
+
+</body>
+
+</html>

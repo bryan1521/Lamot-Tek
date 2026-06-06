@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>LAMOT-TEK RESTAURANT POS</title>
+
+
+
+
+<style>
+/* ================= RESET ================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f5f5f5;
+overflow:hidden;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+}
+
+/* BOX */
+
+.modal-box{
+width:100%;
+max-width:460px;
+background:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 10px 35px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+
+.modal-box h2{
+margin-bottom:15px;
+color:#d6001c;
+font-size:22px;
+font-weight:800;
+}
+
+/* ================= QTY INPUT ================= */
+
+#qtyInput{
+width:100%;
+height:85px;
+font-size:48px;
+font-weight:bold;
+text-align:center;
+border:2px solid #ddd;
+border-radius:18px;
+margin-bottom:15px;
+background:#fafafa;
+outline:none;
+}
+
+/* ================= NUMPAD ================= */
+
+.numpad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin:15px 0;
+}
+
+.numpad button{
+height:85px;
+border:none;
+border-radius:18px;
+background:white;
+font-size:42px;
+font-weight:bold;
+box-shadow:0 3px 10px rgba(0,0,0,0.15);
+cursor:pointer;
+transition:0.1s;
+-webkit-tap-highlight-color:transparent;
+}
+
+/* click effect */
+
+.numpad button:active{
+transform:scale(0.95);
+}
+
+/* CLEAR */
+
+.numpad button:nth-child(10){
+background:#d6001c;
+color:white;
+font-size:30px;
+}
+
+/* ZERO */
+
+.numpad button:nth-child(11){
+background:#f3f3f3;
+}
+
+/* DELETE */
+
+.numpad button:nth-child(12){
+background:#ff3b30;
+color:white;
+font-size:34px;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.modal-btn{
+width:100%;
+padding:18px;
+margin-top:10px;
+border:none;
+border-radius:12px;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.modal-btn.dine{
+background:#00a651;
+color:white;
+}
+
+.modal-btn.take{
+background:#d6001c;
+color:white;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.modal-box{
+max-width:95%;
+padding:20px;
+}
+
+#qtyInput{
+font-size:40px;
+height:75px;
+}
+
+.numpad button{
+height:75px;
+font-size:36px;
+}
+
+}
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+overflow:hidden;
+}
+
+/* ================= LOGIN ================= */
+
+#loginScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+.login-box{
+width:100%;
+max-width:350px;
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.login-box h1{
+margin-bottom:20px;
+color:#d6001c;
+font-size:30px;
+}
+
+.login-box input{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+}
+
+.login-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#d6001c;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+#loginError{
+display:none;
+margin-top:10px;
+color:red;
+font-weight:bold;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+height:70px;
+background:#d6001c;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 20px;
+color:white;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logout-btn{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:white;
+color:#d6001c;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ================= MAIN LAYOUT ================= */
+
+.main-container{
+display:flex;
+width:100%;
+height:calc(100vh - 70px);
+overflow:hidden;
+}
+
+/* ================= MENU ================= */
+
+.menu{
+width:60%;
+padding:20px;
+overflow-y:auto;
+background:#f5f5f5;
+}
+
+.menu h1{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.categories{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+.categories button{
+padding:12px 18px;
+border:none;
+border-radius:10px;
+background:#d6001c;
+color:white;
+font-weight:bold;
+cursor:pointer;
+font-size:14px;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(170px,1fr));
+gap:15px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+cursor:pointer;
+transition:0.2s;
+}
+
+.card:hover{
+transform:scale(1.03);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+background:#ddd;
+}
+
+.card-body{
+padding:15px;
+}
+
+.card-title{
+font-size:18px;
+font-weight:bold;
+min-height:50px;
+}
+
+.price{
+margin-top:10px;
+font-size:28px;
+font-weight:bold;
+color:#d6001c;
+}
+
+/* ================= CART ================= */
+
+.cart{
+width:20%;
+background:white;
+padding:20px;
+overflow-y:auto;
+border-left:2px solid #eee;
+border-right:2px solid #eee;
+}
+
+.cart h1{
+font-size:22px;
+margin-bottom:20px;
+}
+
+.cart-item{
+padding:15px 0;
+border-bottom:1px solid #ddd;
+}
+
+.badge{
+display:inline-block;
+margin-top:5px;
+padding:5px 10px;
+border-radius:5px;
+background:#d6001c;
+color:white;
+font-size:12px;
+}
+
+.discount-badge{
+display:inline-block;
+margin-top:5px;
+padding:5px 10px;
+border-radius:5px;
+background:#ffcc00;
+color:black;
+font-size:12px;
+}
+
+.qty{
+margin-top:10px;
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.qty button{
+width:35px;
+height:35px;
+border:none;
+border-radius:5px;
+background:#d6001c;
+color:white;
+cursor:pointer;
+font-size:18px;
+}
+
+.empty{
+padding:30px;
+text-align:center;
+color:gray;
+}
+
+/* ================= PAYMENT ================= */
+
+.pay{
+width:20%;
+background:#222;
+color:white;
+padding:20px;
+overflow-y:auto;
+}
+
+.pay h1{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.total{
+font-size:50px;
+color:#ffcc00;
+font-weight:bold;
+margin:20px 0;
+}
+
+.input-box{
+margin-top:20px;
+padding:15px;
+background:#333;
+border-radius:10px;
+}
+
+.input-box h2{
+margin-bottom:10px;
+font-size:20px;
+}
+
+.input-box input{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+.discount-btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#ffcc00;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.checkout{
+width:100%;
+padding:18px;
+margin-top:20px;
+border:none;
+border-radius:10px;
+background:#00a651;
+color:white;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.clear{
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#ff3b30;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+z-index:999;
+padding:20px;
+}
+
+.modal-box{
+width:100%;
+max-width:320px;
+background:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+}
+
+.modal-box h2{
+margin-bottom:20px;
+color:#d6001c;
+}
+
+.modal-box input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.modal-btn{
+width:100%;
+padding:15px;
+margin-bottom:10px;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+color:white;
+cursor:pointer;
+}
+
+.dine{
+background:#00a651;
+}
+
+.take{
+background:#d6001c;
+}
+
+.rice-btn{
+width:100%;
+padding:12px;
+margin-bottom:10px;
+border:none;
+border-radius:10px;
+background:#d6001c;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#bbb;
+border-radius:10px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+body{
+overflow:auto;
+}
+
+.header{
+height:auto;
+flex-direction:column;
+gap:10px;
+padding:15px;
+text-align:center;
+}
+
+.logo{
+font-size:20px;
+}
+
+.header-right{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.main-container{
+flex-direction:column;
+height:auto;
+overflow:auto;
+}
+
+.menu,
+.cart,
+.pay{
+width:100%;
+height:auto;
+}
+
+.menu-grid{
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.card img{
+height:120px;
+}
+
+.card-title{
+font-size:16px;
+min-height:auto;
+}
+
+.price{
+font-size:22px;
+}
+
+.total{
+font-size:38px;
+}
+
+.categories button{
+font-size:13px;
+padding:10px 14px;
+}
+
+.checkout,
+.clear{
+font-size:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+
+<div class="login-box">
+
+<h1>
+🍽️ CASHIER LOGIN
+</h1>
+
+<input
+type="text"
+id="cashierUsername"
+placeholder="Username">
+
+<input
+type="password"
+id="cashierPassword"
+placeholder="Password">
+
+<button
+class="login-btn"
+onclick="loginCashier()">
+LOGIN
+</button>
+
+<p id="loginError">
+INVALID USERNAME OR PASSWORD
+</p>
+
+</div>
+
+</div>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo">
+🍽️ LAMOT-TEK RESTAURANT POS
+</div>
+
+<div class="header-right">
+<button class="logout-btn" onclick="openReviewOrders()">
+  REVIEW ORDERS
+</button>
+<div id="cashierName">
+Cashier: UNKNOWN
+</div>
+
+<div id="clock">
+--:--:--
+</div>
+
+<button
+class="logout-btn"
+onclick="resetOrderNumber()">
+RESET ORDER
+</button>
+
+<button
+class="logout-btn"
+onclick="logoutCashier()">
+LOGOUT
+</button>
+
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+<!-- MENU -->
+
+<div class="menu">
+
+<h2>MENU CATEGORY</h2>
+
+<br>
+
+<div class="categories">
+
+<button onclick="showAllMenu()">
+ALL
+</button>
+
+<button onclick="showCategory('chicken')">
+CHICKEN
+</button>
+
+<button onclick="showCategory('sisig')">
+PORK SISIG
+</button>
+
+<button onclick="showCategory('beef')">
+BEEF
+</button>
+
+<button onclick="showCategory('summerdrinks')">
+SUMMER DRINKS
+</button>
+
+</div>
+
+<div class="menu-grid"
+id="menuGrid">
+</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart">
+
+<h2>
+CART
+</h2>
+
+<br>
+
+<div id="cart">
+
+<div class="empty">
+NO ITEMS IN CART
+</div>
+
+</div>
+
+</div>
+
+<!-- PAYMENT -->
+
+<div class="pay">
+
+<h2>
+Order #
+<span id="orderNumber">
+1
+</span>
+</h2>
+
+<h2 style="margin-top:20px;">
+TOTAL
+</h2>
+
+<div class="total"
+id="total">
+₱0
+</div>
+
+<div class="input-box">
+
+<h2>
+Senior / PWD
+</h2>
+
+<input
+type="text"
+id="seniorName"
+placeholder="Senior/PWD Name">
+
+<input
+type="text"
+id="seniorId"
+placeholder="Senior/PWD ID">
+
+<button
+class="discount-btn"
+onclick="applyDiscount()">
+APPLY 20% DISCOUNT
+</button>
+
+<p id="discountText"
+style="margin-top:10px;">
+NO SENIOR/PWD DISCOUNT
+</p>
+
+</div>
+
+<div class="input-box">
+
+<h2>
+Cash Payment
+</h2>
+
+<input
+type="number"
+id="cashInput"
+placeholder="Enter Cash"
+oninput="calculateChange()">
+
+<h2 style="margin-top:15px;">
+
+Change:
+<span id="change">
+₱0
+</span>
+
+</h2>
+
+</div>
+
+<button
+class="checkout"
+onclick="checkout()">
+CHECKOUT
+</button>
+
+<button
+class="clear"
+onclick="clearCart()">
+CLEAR
+</button>
+
+</div>
+
+</div>
+
+<!-- QTY MODAL -->
+
+<div class="modal"
+id="qtyModal">
+
+<div class="modal-box">
+
+<h2>
+ENTER QUANTITY
+</h2>
+
+<input
+type="number"
+id="qtyInput"
+placeholder="Quantity">
+
+<!-- NUMBER PAD -->
+
+<div class="numpad">
+
+<button onclick="addNumber(1)">1</button>
+<button onclick="addNumber(2)">2</button>
+<button onclick="addNumber(3)">3</button>
+
+<button onclick="addNumber(4)">4</button>
+<button onclick="addNumber(5)">5</button>
+<button onclick="addNumber(6)">6</button>
+
+<button onclick="addNumber(7)">7</button>
+<button onclick="addNumber(8)">8</button>
+<button onclick="addNumber(9)">9</button>
+
+<button onclick="clearQty()">C</button>
+<button onclick="addNumber(0)">0</button>
+<button onclick="deleteQty()">⌫</button>
+
+</div>
+
+<button
+class="modal-btn dine"
+onclick="openRiceOption()">
+CONTINUE
+</button>
+
+<button
+class="modal-btn take"
+onclick="closeQtyModal()">
+CANCEL
+</button>
+
+</div>
+
+</div>
+
+<!-- RICE -->
+
+<div class="modal"
+id="riceModal">
+
+<div class="modal-box">
+
+<h2>
+SELECT RICE OPTION
+</h2>
+
+<button
+class="rice-btn"
+onclick="selectRice('UNLI RICE')">
+UNLI RICE
+</button>
+
+<button
+class="rice-btn"
+onclick="selectRice('NO RICE')">
+NO RICE (-₱20)
+</button>
+
+</div>
+
+</div>
+
+<!-- ORDER TYPE MODAL -->
+<div class="modal" id="orderTypeModal">
+  <div class="modal-box">
+
+    <h2>SELECT ORDER TYPE</h2>
+
+    <button class="modal-btn dine" onclick="selectType('DINE IN')">
+      DINE IN
+    </button>
+
+    <button class="modal-btn take" onclick="selectType('TAKE OUT')">
+      TAKE OUT
+    </button>
+
+  </div>
+</div>
+
+<!-- FINAL CHOICE MODAL (HIWALAY DAPAT) -->
+<div class="modal" id="finalChoiceModal">
+  <div class="modal-box">
+
+    <h2>NEXT STEP</h2>
+
+    <button class="modal-btn dine" onclick="addMoreItems()">
+      ➕ ADD MORE ITEMS
+    </button>
+
+    <button class="modal-btn take" onclick="buyOut()">
+      💳 CHECKOUw
+    </button>
+
+  </div>
+</div>
+
+<script>
+let orders = [];
+let currentPage = 1;
+const perPage = 10;
+
+/* OPEN */
+function openReviewOrders(){
+  document.getElementById("reviewOrdersModal").style.display = "flex";
+  loadOrders();
+}
+
+/* CLOSE */
+function closeReviewOrders(){
+  document.getElementById("reviewOrdersModal").style.display = "none";
+}
+
+/* LOAD ORDERS */
+async function loadOrders(){
+
+  try{
+
+    const res = await fetch("/orders");
+    orders = await res.json();
+
+    renderOrders();
+
+  }catch(err){
+    console.log(err);
+    document.getElementById("ordersList").innerHTML =
+      "<p style='color:red'>SERVER ERROR</p>";
+  }
+
+}
+
+/* RENDER PAGINATED */
+function renderOrders(){
+
+  let start = (currentPage - 1) * perPage;
+  let end = start + perPage;
+
+  let pageItems = orders.slice(start, end);
+
+  let html = "";
+
+  if(pageItems.length === 0){
+    html = "<p>No orders found</p>";
+  }
+
+  pageItems.forEach(o => {
+
+  html += `
+    <div style="
+      background:#fff;
+      border-radius:12px;
+      padding:12px;
+      margin-bottom:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    ">
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <b style="font-size:16px; color:#d6001c;">
+          ORDER #${o.id}
+        </b>
+
+        <span style="
+          padding:5px 10px;
+          border-radius:8px;
+          font-size:12px;
+          background:${o.status === 'PENDING' ? '#ffcc00' : '#00a651'};
+          color:${o.status === 'PENDING' ? '#000' : '#fff'};
+          font-weight:bold;
+        ">
+          ${o.status}
+        </span>
+      </div>
+
+      <hr style="margin:8px 0;">
+
+      <div style="font-size:14px; line-height:1.5;">
+        <b>Cashier:</b> ${o.cashier}<br>
+        <b>Total:</b> ₱${o.total}<br>
+        <b>Cash:</b> ₱${o.cash || 0}<br>
+        <b>Change:</b> ₱${o.change || 0}<br>
+        <b>Time:</b> ${o.time}
+      </div>
+
+      <details style="margin-top:10px;">
+        <summary style="cursor:pointer; font-weight:bold;">
+          View Items
+        </summary>
+
+        <div style="margin-top:8px;">
+          ${o.items.map(i => `
+            <div style="
+              padding:6px;
+              border-bottom:1px solid #eee;
+              font-size:13px;
+            ">
+              ${i.name} x${i.qty} — ₱${i.price}
+              <br>
+              <small>${i.rice} | ${i.type}</small>
+            </div>
+          `).join("")}
+        </div>
+      </details>
+
+    </div>
+  `;
+
+});
+
+  html += `
+    <div style="margin-top:10px; font-weight:bold;">
+      Page ${currentPage} / ${Math.ceil(orders.length / perPage)}
+    </div>
+  `;
+
+  document.getElementById("ordersList").innerHTML = html;
+
+}
+
+/* NEXT PAGE */
+function nextPage(){
+
+  if(currentPage * perPage < orders.length){
+    currentPage++;
+    renderOrders();
+  }
+
+}
+
+/* PREV PAGE */
+function prevPage(){
+
+  if(currentPage > 1){
+    currentPage--;
+    renderOrders();
+  }
+
+}
+let cart = [];
+
+let selectedName = "";
+let selectedPrice = 0;
+let selectedQty = 1;
+let selectedRice = "UNLI RICE";
+let isAlaCarte = false;
+
+/* CASHIER */
+
+let currentCashier = "";
+
+/* ORDER NUMBER */
+
+const today =
+new Date().toLocaleDateString();
+
+const savedDate =
+localStorage.getItem("orderDate");
+
+let orderNumber =
+parseInt(localStorage.getItem("orderNumber")) || 1;
+
+/* DAILY RESET */
+
+if(savedDate !== today){
+
+orderNumber = 1;
+
+localStorage.setItem(
+"orderDate",
+today
+);
+
+localStorage.setItem(
+"orderNumber",
+1
+);
+
+}
+
+/* LIMIT 30 */
+
+if(orderNumber > 30){
+
+orderNumber = 1;
+
+localStorage.setItem(
+"orderNumber",
+1
+);
+
+}
+
+document.getElementById(
+"orderNumber"
+).innerText = orderNumber;
+
+/* CLOCK */
+
+function updateClock(){
+
+document.getElementById(
+"clock"
+).innerText =
+new Date().toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+/* LOGIN */
+
+async function loginCashier(){
+
+const username =
+document.getElementById("cashierUsername").value.trim();
+
+const password =
+document.getElementById("cashierPassword").value.trim();
+
+try{
+
+const response = await fetch("/cashiers");
+const users = await response.json();
+
+const found = users.find(user =>
+user.username === username &&
+user.password === password
+);
+
+if(found){
+
+currentCashier = found.name;
+
+fetch("/add-log",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+cashier: found.name,
+action:"LOGIN",
+time:new Date().toLocaleString()
+})
+});
+
+localStorage.setItem(
+"currentCashier",
+found.name
+);
+
+document.getElementById("cashierName").innerText =
+"Cashier: " + found.name;
+
+document.getElementById("loginScreen").style.display =
+"none";
+
+}else{
+
+document.getElementById("loginError").style.display =
+"block";
+
+}
+
+}catch(error){
+
+alert("SERVER ERROR");
+console.log(error);
+
+}
+
+}
+
+/* CHECK LOGIN */
+
+function checkLogin(){
+
+const saved =
+localStorage.getItem("currentCashier");
+
+if(saved){
+
+currentCashier = saved;
+
+document.getElementById("cashierName").innerText =
+"Cashier: " + saved;
+
+document.getElementById("loginScreen").style.display =
+"none";
+
+}
+
+}
+
+/* LOGOUT */
+
+function logoutCashier(){
+
+fetch("/add-log",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+cashier: currentCashier,
+action:"LOGOUT",
+time:new Date().toLocaleString()
+})
+});
+
+localStorage.removeItem("currentCashier");
+
+location.reload();
+
+}
+
+function resetOrderNumber(){
+
+  const password = prompt("Enter admin password to reset order:");
+
+  // 🔐 CHANGE THIS PASSWORD
+  const ADMIN_PASSWORD = "Lycantrope01";
+
+  if(password !== ADMIN_PASSWORD){
+    alert("WRONG PASSWORD. ACCESS DENIED.");
+    return;
+  }
+
+  if(confirm("Reset Order Number to #1?")){
+
+    orderNumber = 1;
+
+    localStorage.setItem("orderNumber", 1);
+
+    localStorage.setItem(
+      "orderDate",
+      new Date().toLocaleDateString()
+    );
+
+    document.getElementById("orderNumber").innerText = orderNumber;
+
+    alert("Order reset to #1");
+
+  }
+
+}
+/* LOAD MENU */
+
+async function loadMenuFromStorage(){
+
+const menuGrid =
+document.getElementById(
+"menuGrid"
+);
+
+try{
+
+const response =
+await fetch("/menu");
+
+const menuItems =
+await response.json();
+
+if(menuItems.length === 0){
+
+menuGrid.innerHTML = `
+
+<div class="empty">
+NO MENU AVAILABLE
+</div>
+
+`;
+
+return;
+
+}
+
+let html = "";
+
+menuItems.forEach(item=>{
+
+html += `
+
+<div class="card ${item.category}"
+onclick="
+chooseItem(
+'${item.name}',
+${item.price},
+${item.alaCarte},
+'${item.category}'
+)
+">
+
+<img src="${item.image}">
+
+<div class="card-body">
+
+<div class="card-title">
+${item.name}
+</div>
+
+<div class="price">
+₱${item.price}
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+menuGrid.innerHTML = html;
+
+}catch(error){
+
+menuGrid.innerHTML = `
+
+<div class="empty">
+SERVER ERROR
+</div>
+
+`;
+
+console.log(error);
+
+}
+
+}
+
+/* CATEGORY */
+
+function showCategory(category){
+
+const cards =
+document.querySelectorAll(
+".card"
+);
+
+cards.forEach(card=>{
+
+if(card.classList.contains(category)){
+
+card.style.display = "block";
+
+}
+
+else{
+
+card.style.display = "none";
+
+}
+
+});
+
+}
+
+function showAllMenu(){
+
+const cards =
+document.querySelectorAll(
+".card"
+);
+
+cards.forEach(card=>{
+
+card.style.display = "block";
+
+});
+
+}
+
+/* ITEM */
+
+function chooseItem(
+name,
+price,
+alaCarte,
+category
+){
+
+selectedName = name;
+selectedPrice = price;
+isAlaCarte = alaCarte;
+
+selectedRice = "UNLI RICE";
+
+/* AUTO NO RICE */
+
+if(
+alaCarte ||
+category === "summerdrinks"
+){
+
+selectedRice = "NO RICE";
+isAlaCarte = true;
+
+}
+
+document.getElementById(
+"qtyModal"
+).style.display = "flex";
+
+document.getElementById(
+"qtyInput"
+).value = "";
+
+}
+
+/* QTY */
+
+function openRiceOption(){
+
+const qty =
+parseInt(
+document.getElementById(
+"qtyInput"
+).value
+);
+
+if(isNaN(qty) || qty <= 0){
+
+alert("INVALID QUANTITY");
+return;
+
+}
+
+selectedQty = qty;
+
+closeQtyModal();
+
+/* SKIP RICE OPTION */
+
+if(
+isAlaCarte ||
+selectedRice === "NO RICE"
+){
+
+document.getElementById(
+"orderTypeModal"
+).style.display = "flex";
+
+}
+
+else{
+
+document.getElementById(
+"riceModal"
+).style.display = "flex";
+
+}
+
+}
+
+function closeQtyModal(){
+
+document.getElementById(
+"qtyModal"
+).style.display = "none";
+
+}
+
+/* RICE */
+
+function selectRice(rice){
+
+selectedRice = rice;
+
+document.getElementById(
+"riceModal"
+).style.display = "none";
+
+document.getElementById(
+"orderTypeModal"
+).style.display = "flex";
+
+}
+
+/* ORDER TYPE */
+
+function selectType(type){
+
+let finalPrice = selectedPrice;
+
+if(selectedRice === "NO RICE" && !isAlaCarte){
+finalPrice -= 20;
+}
+
+cart.push({
+name:selectedName,
+price:finalPrice,
+qty:selectedQty,
+rice:selectedRice,
+type:type,
+discounted:false
+});
+
+document.getElementById("orderTypeModal").style.display = "none";
+
+renderCart();
+
+/* SHOW NEW STEP */
+document.getElementById("finalChoiceModal").style.display = "flex";
+}
+
+/* RENDER CART */
+
+function renderCart(){
+
+let html = "";
+let total = 0;
+
+cart.forEach((item,index)=>{
+
+let subtotal =
+item.price * item.qty;
+
+if(item.discounted){
+
+subtotal =
+subtotal -
+(item.price * 0.20);
+
+}
+
+total += subtotal;
+
+html += `
+
+<div class="cart-item">
+
+<b>
+${item.name}
+</b>
+
+<br><br>
+
+<span class="badge">
+${item.type}
+</span>
+
+<br><br>
+
+Rice:
+<b>
+${item.rice}
+</b>
+
+${
+item.discounted
+?
+`
+<br><br>
+
+<span class="discount-badge">
+SENIOR/PWD 20%
+</span>
+`
+:
+""
+}
+
+<br><br>
+
+₱${item.price}
+x
+${item.qty}
+
+<br><br>
+
+<b>
+₱${subtotal.toFixed(2)}
+</b>
+
+<div class="qty">
+
+<button onclick="addQty(${index})">
++
+</button>
+
+<button onclick="minusQty(${index})">
+-
+</button>
+
+<button onclick="removeItem(${index})">
+❌
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+if(cart.length === 0){
+
+html = `
+
+<div class="empty">
+NO ITEMS IN CART
+</div>
+
+`;
+
+}
+
+document.getElementById(
+"cart"
+).innerHTML = html;
+
+document.getElementById(
+"total"
+).innerText =
+"₱" + total.toFixed(2);
+
+}
+
+/* CART */
+
+function addQty(index){
+
+cart[index].qty++;
+
+renderCart();
+
+calculateChange();
+
+}
+
+function minusQty(index){
+
+cart[index].qty--;
+
+if(cart[index].qty <= 0){
+
+cart.splice(index,1);
+
+}
+
+renderCart();
+
+calculateChange();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+renderCart();
+
+calculateChange();
+
+}
+
+/* DISCOUNT */
+
+function applyDiscount(){
+
+const seniorName =
+document.getElementById(
+"seniorName"
+).value;
+
+const seniorId =
+document.getElementById(
+"seniorId"
+).value;
+
+if(
+seniorName === ""
+||
+seniorId === ""
+){
+
+alert(
+"ENTER SENIOR/PWD INFO"
+);
+
+return;
+
+}
+
+if(cart.length === 0){
+
+alert(
+"CART EMPTY"
+);
+
+return;
+
+}
+
+cart.forEach(item=>{
+
+item.discounted = false;
+
+});
+
+let highestIndex = 0;
+let highestPrice = 0;
+
+cart.forEach((item,index)=>{
+
+if(item.price > highestPrice){
+
+highestPrice = item.price;
+highestIndex = index;
+
+}
+
+});
+
+cart[highestIndex]
+.discounted = true;
+
+document.getElementById(
+"discountText"
+).innerText =
+"20% DISCOUNT APPLIED";
+
+renderCart();
+
+calculateChange();
+
+}
+
+/* CHANGE */
+
+function calculateChange(){
+
+let total = 0;
+
+cart.forEach(item=>{
+
+let subtotal =
+item.price * item.qty;
+
+if(item.discounted){
+
+subtotal =
+subtotal -
+(item.price * 0.20);
+
+}
+
+total += subtotal;
+
+});
+
+const cash =
+parseFloat(
+document.getElementById(
+"cashInput"
+).value
+);
+
+if(isNaN(cash)){
+
+document.getElementById(
+"change"
+).innerText = "₱0";
+
+return;
+
+}
+
+const change =
+cash - total;
+
+document.getElementById(
+"change"
+).innerText =
+"₱" + change.toFixed(2);
+
+}
+
+/* CLEAR */
+
+function clearCart(){
+
+cart = [];
+
+document.getElementById(
+"seniorName"
+).value = "";
+
+document.getElementById(
+"seniorId"
+).value = "";
+
+document.getElementById(
+"cashInput"
+).value = "";
+
+document.getElementById(
+"change"
+).innerText = "₱0";
+
+document.getElementById(
+"discountText"
+).innerText =
+"NO SENIOR/PWD DISCOUNT";
+
+renderCart();
+
+}
+
+/* CHECKOUT */
+
+async function checkout(){
+
+if(cart.length === 0){
+
+alert(
+"CART EMPTY"
+);
+
+return;
+
+}
+
+let total = 0;
+
+cart.forEach(item=>{
+
+let subtotal =
+item.price * item.qty;
+
+if(item.discounted){
+
+subtotal =
+subtotal -
+(item.price * 0.20);
+
+}
+
+total += subtotal;
+
+});
+
+try{
+
+await fetch(
+"/create-order",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+cash: parseFloat(document.getElementById("cashInput").value) || 0,
+change: parseFloat(document.getElementById("change").innerText.replace("₱","")) || 0,
+changeGiven: false,
+id:orderNumber,
+
+items:cart,
+
+total:total.toFixed(2),
+
+cashier:currentCashier,
+
+status:"PENDING",
+
+discountType:
+cart.some(item => item.discounted)
+? "SENIOR/PWD"
+: "",
+
+seniorName:
+document.getElementById(
+"seniorName"
+).value.trim(),
+
+seniorId:
+document.getElementById(
+"seniorId"
+).value.trim(),
+
+time:new Date().toLocaleString()
+
+})
+
+}
+
+);
+
+alert(
+"ORDER SENT TO KITCHEN"
+);
+
+orderNumber++;
+
+if(orderNumber > 30){
+orderNumber = 1;
+}
+
+localStorage.setItem(
+"orderNumber",
+orderNumber
+);
+
+localStorage.setItem(
+"orderDate",
+new Date().toLocaleDateString()
+);
+
+document.getElementById(
+"orderNumber"
+).innerText = orderNumber;
+
+clearCart();
+
+}
+
+catch(error){
+
+alert(
+"SERVER ERROR"
+);
+
+console.log(error);
+
+}
+
+}
+
+/* LOAD */
+/* NUMPAD */
+
+function addNumber(num){
+
+const input =
+document.getElementById("qtyInput");
+
+input.value += num;
+
+}
+
+function clearQty(){
+
+document.getElementById(
+"qtyInput"
+).value = "";
+
+}
+
+function deleteQty(){
+
+const input =
+document.getElementById(
+"qtyInput"
+);
+
+input.value =
+input.value.slice(0,-1);
+
+}
+function addMoreItems(){
+document.getElementById("finalChoiceModal").style.display = "none";
+
+/* balik lang sa menu */
+}
+
+function buyOut(){
+document.getElementById("finalChoiceModal").style.display = "none";
+
+/* GO TO PAYMENT PANEL */
+document.querySelector(".pay").scrollIntoView({
+behavior:"smooth"
+});
+}
+window.onload = function(){
+
+renderCart();
+
+checkLogin();
+
+loadMenuFromStorage();
+
+};
+
+</script>
+<!-- REVIEW ORDERS MODAL -->
+<div class="modal" id="reviewOrdersModal">
+  <div class="modal-box" style="max-width:600px; max-height:80vh; overflow:auto;">
+
+    <h2>📋 REVIEW ORDERS</h2>
+
+    <div id="ordersList"></div>
+
+    <div style="display:flex; justify-content:space-between; margin-top:15px;">
+      <button onclick="prevPage()" class="modal-btn dine" style="width:48%;">⬅ PREV</button>
+      <button onclick="nextPage()" class="modal-btn take" style="width:48%;">NEXT ➡</button>
+    </div>
+
+    <button onclick="closeReviewOrders()" class="modal-btn" style="background:#333;">
+      CLOSE
+    </button>
+
+  </div>
+</div>
+</body>
+</html>

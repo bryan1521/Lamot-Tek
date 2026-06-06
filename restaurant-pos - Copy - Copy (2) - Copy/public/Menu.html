@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENU MANAGER</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+padding:20px;
+}
+
+.header{
+background:#d6001c;
+color:white;
+padding:20px;
+border-radius:15px;
+font-size:28px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.container{
+display:flex;
+gap:20px;
+align-items:flex-start;
+}
+
+.form-box{
+width:35%;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:20px;
+}
+
+.form-box h2{
+margin-bottom:20px;
+color:#d6001c;
+}
+
+.form-box input,
+.form-box select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:16px;
+}
+
+.preview-box{
+width:100%;
+height:250px;
+border:2px dashed #ccc;
+border-radius:15px;
+overflow:hidden;
+margin-bottom:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.preview-box img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.add-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:10px;
+background:#00a651;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.menu-box{
+flex:1;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.menu-card{
+display:flex;
+gap:15px;
+padding:15px;
+border:1px solid #ddd;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.menu-card img{
+width:120px;
+height:120px;
+object-fit:contain;
+background:#eee;
+border-radius:10px;
+}
+
+.menu-info{
+flex:1;
+}
+
+.edit-btn,
+.delete-btn{
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+color:white;
+font-weight:bold;
+margin-top:5px;
+}
+
+.edit-btn{
+background:#007aff;
+}
+
+.delete-btn{
+background:#ff3b30;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+🍽️ MENU MANAGEMENT
+</div>
+
+<div class="container">
+
+<div class="form-box">
+
+<h2>ADD / EDIT MENU</h2>
+
+<input id="menuName" type="text" placeholder="Menu Name">
+
+<input id="menuPrice" type="number" placeholder="Price">
+
+<select id="menuCategory">
+<option value="chicken">CHICKEN</option>
+<option value="sisig">SISIG</option>
+<option value="beef">BEEF</option>
+<option value="summerdrinks">SUMMER DRINKS</option>
+</select>
+
+<select id="menuServing">
+<option value="withrice">WITH RICE</option>
+<option value="withice">WITH ICE</option>
+<option value="alacarte">ALA CARTE</option>
+</select>
+
+<input id="menuImage" type="file" accept="image/*" onchange="previewImage()">
+
+<div class="preview-box" id="previewBox">
+NO IMAGE
+</div>
+
+<button class="add-btn" onclick="saveMenu()">
+SAVE MENU
+</button>
+
+</div>
+
+<div class="menu-box">
+<h2>REGISTERED MENUS</h2>
+<div id="menuList"></div>
+</div>
+
+</div>
+
+<script>
+
+let menuItems = [];
+let editIndex = -1;
+
+/* =========================
+   LOAD MENUS (FIXED)
+========================= */
+async function loadMenus() {
+  try {
+    const response = await fetch("/menu"); // ✅ FIXED ROUTE
+    const data = await response.json();
+
+    menuItems = Array.isArray(data) ? data : [];
+
+    renderMenus();
+  } catch (err) {
+    console.error("Failed to load menu:", err);
+    menuItems = [];
+    renderMenus();
+  }
+}
+
+/* =========================
+   SAVE TO SERVER (SAFE)
+========================= */
+async function updateStorage() {
+
+  // ❌ PROTECTION: never save empty accidentally on load
+  if (!Array.isArray(menuItems)) return;
+
+  await fetch("/save-menu", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(menuItems)
+  });
+}
+
+/* =========================
+   IMAGE PREVIEW
+========================= */
+function previewImage() {
+
+  const file = document.getElementById("menuImage").files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function (e) {
+    document.getElementById("previewBox").innerHTML =
+      `<img src="${e.target.result}">`;
+  };
+
+  reader.readAsDataURL(file);
+}
+
+/* =========================
+   SAVE MENU (FIXED SAFETY)
+========================= */
+function saveMenu() {
+
+  const name = document.getElementById("menuName").value.trim();
+  const price = parseFloat(document.getElementById("menuPrice").value);
+  const category = document.getElementById("menuCategory").value;
+  const serving = document.getElementById("menuServing").value;
+  const file = document.getElementById("menuImage").files[0];
+
+  if (name === "" || isNaN(price)) {
+    alert("ENTER MENU NAME & PRICE");
+    return;
+  }
+
+  function saveData(image) {
+
+    const menuData = {
+      name,
+      price,
+      category,
+      serving,
+      alaCarte: serving === "alacarte",
+      image
+    };
+
+    if (editIndex === -1) {
+      menuItems.push(menuData);
+    } else {
+      menuItems[editIndex] = menuData;
+    }
+
+    updateStorage(); // save AFTER update
+    renderMenus();
+    clearInputs();
+
+    alert("MENU SAVED");
+  }
+
+  if (file) {
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+      saveData(e.target.result);
+    };
+
+    reader.readAsDataURL(file);
+
+  } else {
+
+    let image = editIndex !== -1 ? menuItems[editIndex].image : "";
+    saveData(image);
+  }
+}
+
+/* =========================
+   RENDER
+========================= */
+function renderMenus() {
+
+  let html = "";
+
+  menuItems.forEach((menu, index) => {
+
+    html += `
+      <div class="menu-card">
+
+        <img src="${menu.image || ''}">
+
+        <div class="menu-info">
+          <h3>${menu.name}</h3>
+          <p>₱${menu.price}</p>
+          <p>${menu.category}</p>
+          <p>${menu.serving}</p>
+        </div>
+
+        <div>
+          <button class="edit-btn" onclick="editMenu(${index})">EDIT</button>
+          <button class="delete-btn" onclick="deleteMenu(${index})">DELETE</button>
+        </div>
+
+      </div>
+    `;
+  });
+
+  document.getElementById("menuList").innerHTML = html;
+}
+
+/* =========================
+   EDIT
+========================= */
+function editMenu(index) {
+
+  const menu = menuItems[index];
+
+  editIndex = index;
+
+  document.getElementById("menuName").value = menu.name;
+  document.getElementById("menuPrice").value = menu.price;
+  document.getElementById("menuCategory").value = menu.category;
+  document.getElementById("menuServing").value = menu.serving;
+
+  document.getElementById("previewBox").innerHTML =
+    `<img src="${menu.image}">`;
+}
+
+/* =========================
+   DELETE
+========================= */
+async function deleteMenu(index) {
+
+  menuItems.splice(index, 1);
+
+  await updateStorage();
+
+  renderMenus();
+}
+
+/* =========================
+   CLEAR
+========================= */
+function clearInputs() {
+
+  editIndex = -1;
+
+  document.getElementById("menuName").value = "";
+  document.getElementById("menuPrice").value = "";
+  document.getElementById("menuImage").value = "";
+  document.getElementById("previewBox").innerHTML = "NO IMAGE";
+}
+
+/* =========================
+   INIT
+========================= */
+window.onload = loadMenus;
+
+</script>
+
+</body>
+</html>

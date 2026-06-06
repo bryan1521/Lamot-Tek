@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAMOT-TEK INVENTORY</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+}
+
+/* HEADER */
+.header{
+background:#d6001c;
+color:white;
+padding:18px 25px;
+font-size:24px;
+font-weight:bold;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+/* LAYOUT */
+.wrapper{
+display:flex;
+gap:20px;
+padding:20px;
+}
+
+/* LEFT SIDE */
+.left{
+flex:3;
+}
+
+/* RIGHT SIDE SUMMARY */
+.right{
+flex:1;
+background:white;
+padding:15px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+height:fit-content;
+position:sticky;
+top:20px;
+}
+
+.box{
+background:white;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+h2{
+margin-bottom:10px;
+color:#d6001c;
+}
+
+/* TABLE */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+th{
+background:#d6001c;
+color:white;
+padding:10px;
+font-size:14px;
+}
+
+td{
+padding:10px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+.empty{
+text-align:center;
+padding:20px;
+color:gray;
+}
+
+/* SUMMARY NUMBERS */
+.summary-item{
+margin-bottom:15px;
+padding-bottom:10px;
+border-bottom:1px solid #eee;
+}
+
+.summary-item h3{
+font-size:14px;
+color:#666;
+}
+
+.summary-item p{
+font-size:22px;
+font-weight:bold;
+color:#00a651;
+}
+
+/* DATE */
+.date-box input{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div>📦 LAMOT-TEK INVENTORY</div>
+
+<div class="date-box">
+<input type="date" id="dateFilter" onchange="loadInventory()">
+</div>
+</div>
+
+<div class="wrapper">
+
+<!-- LEFT -->
+<div class="left">
+
+<div class="box">
+<h2>Daily Sold Items</h2>
+<div id="inventoryTable"></div>
+</div>
+
+</div>
+
+<!-- RIGHT SUMMARY -->
+<div class="right">
+
+<h2>Summary</h2>
+
+<div class="summary-item">
+<h3>Total Sold</h3>
+<p id="totalSold">0</p>
+</div>
+
+<div class="summary-item">
+<h3>No Rice</h3>
+<p id="totalNoRice">0</p>
+</div>
+
+<div class="summary-item">
+<h3>Unli Rice</h3>
+<p id="totalUnliRice">0</p>
+</div>
+
+<div class="summary-item">
+<h3>Items</h3>
+<p id="uniqueItems">0</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("dateFilter").value =
+new Date().toISOString().split("T")[0];
+
+async function loadInventory(){
+
+const date = document.getElementById("dateFilter").value;
+
+const res = await fetch("/orders");
+const orders = await res.json();
+
+const daily = orders.filter(o =>
+new Date(o.time).toISOString().split("T")[0] === date
+);
+
+let data = {};
+
+let totalSold = 0;
+let noRice = 0;
+let unliRice = 0;
+
+daily.forEach(order=>{
+order.items.forEach(item=>{
+
+if(!data[item.name]){
+data[item.name] = {
+noRice:0,
+unliRice:0,
+total:0
+};
+}
+
+data[item.name].total += item.qty;
+totalSold += item.qty;
+
+if(item.rice === "NO RICE"){
+data[item.name].noRice += item.qty;
+noRice += item.qty;
+}
+
+if(item.rice === "UNLI RICE"){
+data[item.name].unliRice += item.qty;
+unliRice += item.qty;
+}
+
+});
+});
+
+render(data,totalSold,noRice,unliRice);
+
+}
+
+function render(data,totalSold,noRice,unliRice){
+
+let html = "";
+
+if(Object.keys(data).length === 0){
+
+html = `<div class="empty">NO SALES THIS DAY</div>`;
+
+document.getElementById("inventoryTable").innerHTML = html;
+return;
+}
+
+html = `
+<table>
+<tr>
+<th>ITEM</th>
+<th>NO RICE</th>
+<th>UNLI RICE</th>
+<th>TOTAL</th>
+</tr>
+`;
+
+for(let i in data){
+
+html += `
+<tr>
+<td>${i}</td>
+<td>${data[i].noRice}</td>
+<td>${data[i].unliRice}</td>
+<td>${data[i].total}</td>
+</tr>
+`;
+
+}
+
+html += `</table>`;
+
+document.getElementById("inventoryTable").innerHTML = html;
+
+document.getElementById("totalSold").innerText = totalSold;
+document.getElementById("totalNoRice").innerText = noRice;
+document.getElementById("totalUnliRice").innerText = unliRice;
+document.getElementById("uniqueItems").innerText =
+Object.keys(data).length;
+
+}
+
+loadInventory();
+
+</script>
+
+</body>
+</html>

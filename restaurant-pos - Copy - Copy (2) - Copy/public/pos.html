@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jollibee POS</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f5f5f5;
+}
+
+/* HEADER */
+
+.header{
+    background:#d6001c;
+    color:white;
+    padding:15px;
+    font-size:28px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* LAYOUT */
+
+.container{
+    display:flex;
+    height:calc(100vh - 70px);
+}
+
+/* MENU */
+
+.menu{
+    width:50%;
+    padding:20px;
+    overflow:auto;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 8px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+}
+
+.card-body{
+    padding:15px;
+}
+
+.card-title{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.price{
+    color:#d6001c;
+    font-size:22px;
+    margin-top:10px;
+}
+
+/* CART */
+
+.cart{
+    width:25%;
+    background:white;
+    padding:20px;
+    overflow:auto;
+    border-left:3px solid #eee;
+}
+
+.cart-item{
+    border-bottom:1px solid #ddd;
+    padding:10px 0;
+}
+
+.qty{
+    margin-top:8px;
+}
+
+.qty button{
+    width:35px;
+    height:35px;
+    border:none;
+    background:#d6001c;
+    color:white;
+    font-size:18px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* PAYMENT */
+
+.pay{
+    width:25%;
+    background:#222;
+    color:white;
+    padding:20px;
+}
+
+.total{
+    font-size:40px;
+    margin:20px 0;
+    color:#ffcc00;
+}
+
+.order-type button{
+    width:100%;
+    padding:12px;
+    margin-bottom:10px;
+    border:none;
+    background:#d6001c;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.checkout{
+    width:100%;
+    padding:18px;
+    background:#00a651;
+    color:white;
+    border:none;
+    font-size:20px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.clear{
+    width:100%;
+    padding:15px;
+    background:#ff3b30;
+    color:white;
+    border:none;
+    font-size:18px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<div class="logo">
+🍔 JOLLIBEE POS
+</div>
+
+<div id="clock"></div>
+
+</div>
+
+<div class="container">
+
+<!-- MENU -->
+
+<div class="menu">
+
+<h2>MENU</h2>
+
+<div class="menu-grid">
+
+<div class="card" onclick="addItem('Chickenjoy',95)">
+<img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=800">
+<div class="card-body">
+<div class="card-title">Chickenjoy</div>
+<div class="price">₱95</div>
+</div>
+</div>
+
+<div class="card" onclick="addItem('Burger Steak',85)">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800">
+<div class="card-body">
+<div class="card-title">Burger Steak</div>
+<div class="price">₱85</div>
+</div>
+</div>
+
+<div class="card" onclick="addItem('Jolly Spaghetti',75)">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=800">
+<div class="card-body">
+<div class="card-title">Jolly Spaghetti</div>
+<div class="price">₱75</div>
+</div>
+</div>
+
+<div class="card" onclick="addItem('Yumburger',65)">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800">
+<div class="card-body">
+<div class="card-title">Yumburger</div>
+<div class="price">₱65</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart">
+
+<h2>Cart</h2>
+
+<div id="cart"></div>
+
+</div>
+
+<!-- PAYMENT -->
+
+<div class="pay">
+
+<h2>Order Type</h2>
+
+<div class="order-type">
+
+<button onclick="setType('DINE IN')">
+DINE IN
+</button>
+
+<button onclick="setType('TAKE OUT')">
+TAKE OUT
+</button>
+
+</div>
+
+<h2 id="orderType">
+DINE IN
+</h2>
+
+<h2>Total</h2>
+
+<div class="total" id="total">
+₱0
+</div>
+
+<button class="checkout" onclick="checkout()">
+CHECKOUT
+</button>
+
+<button class="clear" onclick="clearCart()">
+CLEAR
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = [];
+let orderType = "DINE IN";
+
+function updateClock(){
+
+    document.getElementById("clock").innerText =
+        new Date().toLocaleTimeString();
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+function setType(type){
+
+    orderType = type;
+
+    document.getElementById("orderType").innerText = type;
+}
+
+function addItem(name,price){
+
+    const existing = cart.find(i => i.name === name);
+
+    if(existing){
+
+        existing.qty++;
+
+    } else {
+
+        cart.push({
+            name,
+            price,
+            qty:1
+        });
+    }
+
+    renderCart();
+}
+
+function renderCart(){
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach((item,index)=>{
+
+        total += item.price * item.qty;
+
+        html += `
+        <div class="cart-item">
+
+            <b>${item.name}</b><br>
+
+            ₱${item.price} x ${item.qty}
+
+            <div class="qty">
+
+                <button onclick="addQty(${index})">
+                +
+                </button>
+
+                <button onclick="minusQty(${index})">
+                -
+                </button>
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("cart").innerHTML = html;
+
+    document.getElementById("total").innerText =
+        "₱" + total;
+}
+
+function addQty(index){
+
+    cart[index].qty++;
+
+    renderCart();
+}
+
+function minusQty(index){
+
+    cart[index].qty--;
+
+    if(cart[index].qty <= 0){
+
+        cart.splice(index,1);
+    }
+
+    renderCart();
+}
+
+function clearCart(){
+
+    cart = [];
+
+    renderCart();
+}
+
+async function checkout(){
+
+    if(cart.length === 0){
+
+        alert("Cart Empty");
+
+        return;
+    }
+
+    const total = cart.reduce((sum,item)=>
+        sum + (item.price * item.qty),0
+    );
+
+    await fetch("/create-order",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+
+            branch:"Main Branch",
+
+            type:orderType,
+
+            items:cart,
+
+            total:total,
+
+            time:new Date().toLocaleString()
+
+        })
+    });
+
+    alert("ORDER SENT");
+
+    clearCart();
+}
+
+renderCart();
+
+</script>
+
+</body>
+</html>

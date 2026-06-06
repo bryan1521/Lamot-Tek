@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAMOT-TEK INVENTORY</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+padding:15px;
+}
+
+.header{
+background:#d6001c;
+color:white;
+padding:20px;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.header h1{
+font-size:34px;
+}
+
+.date-box input{
+padding:12px;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.title{
+font-size:26px;
+color:#d6001c;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+th{
+background:#d6001c;
+color:white;
+padding:15px;
+font-size:18px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+font-size:18px;
+}
+
+.total-row{
+font-weight:bold;
+background:#f8f8f8;
+}
+
+.empty{
+text-align:center;
+padding:30px;
+color:gray;
+font-size:20px;
+}
+
+.summary{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+color:#00a651;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>📦 LAMOT-TEK INVENTORY</h1>
+
+<div class="date-box">
+<input type="date" id="dateFilter" onchange="loadInventory()">
+</div>
+</div>
+
+<div class="container">
+<div class="title">Daily Sold Items</div>
+
+<div id="inventoryTable"></div>
+
+<div class="summary" id="totalSold">
+Total Sold: 0
+</div>
+</div>
+
+<script>
+
+document.getElementById("dateFilter").value =
+new Date().toISOString().split("T")[0];
+
+async function loadInventory(){
+
+const date =
+document.getElementById("dateFilter").value;
+
+try{
+
+const response = await fetch("/orders");
+const orders = await response.json();
+
+const dailyOrders = orders.filter(order=>{
+
+const orderDate =
+new Date(order.time)
+.toISOString()
+.split("T")[0];
+
+return orderDate === date;
+
+});
+
+let inventory = {};
+
+dailyOrders.forEach(order=>{
+
+order.items.forEach(item=>{
+
+if(!inventory[item.name]){
+
+inventory[item.name]={
+noRice:0,
+unliRice:0,
+total:0
+};
+
+}
+
+if(item.rice === "NO RICE"){
+inventory[item.name].noRice += item.qty;
+}
+
+if(item.rice === "UNLI RICE"){
+inventory[item.name].unliRice += item.qty;
+}
+
+inventory[item.name].total += item.qty;
+
+});
+
+});
+
+renderTable(inventory);
+
+}catch(error){
+
+document.getElementById("inventoryTable").innerHTML =
+`<div class="empty">SERVER ERROR</div>`;
+
+console.log(error);
+
+}
+
+}
+
+function renderTable(data){
+
+let html = "";
+
+if(Object.keys(data).length === 0){
+
+html = `
+<div class="empty">
+NO SALES THIS DAY
+</div>
+`;
+
+document.getElementById("inventoryTable").innerHTML = html;
+document.getElementById("totalSold").innerText =
+"Total Sold: 0";
+return;
+}
+
+html = `
+<table>
+<tr>
+<th>ITEM</th>
+<th>NO RICE</th>
+<th>UNLI RICE</th>
+<th>TOTAL</th>
+</tr>
+`;
+
+let grandTotal = 0;
+
+for(let item in data){
+
+html += `
+<tr>
+<td>${item}</td>
+<td>${data[item].noRice}</td>
+<td>${data[item].unliRice}</td>
+<td>${data[item].total}</td>
+</tr>
+`;
+
+grandTotal += data[item].total;
+}
+
+html += `
+<tr class="total-row">
+<td colspan="3">TOTAL SOLD</td>
+<td>${grandTotal}</td>
+</tr>
+</table>
+`;
+
+document.getElementById("inventoryTable").innerHTML = html;
+
+document.getElementById("totalSold").innerText =
+"Total Sold: " + grandTotal;
+
+}
+
+loadInventory();
+
+</script>
+
+</body>
+</html>
