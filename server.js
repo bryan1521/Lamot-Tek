@@ -413,31 +413,29 @@ app.post("/save-pos", async (req, res) => {
 /* ========================= LOGIN ========================= */
 
 app.post("/login", async (req, res) => {
+    try {
+        const { username, password } = req.body;
 
-    const { username, password } = req.body;
+        const [rows] = await db.query(`
+            SELECT * 
+            FROM users 
+            WHERE username = ? 
+            AND password = ?
+        `, [username, password]);
 
-    const [rows] = await db.query(`
-        SELECT *
-        FROM users
-        WHERE username = ?
-        AND password = ?
-    `, [username, password]);
+        if (rows.length) {
+            res.json({ success: true, user: rows[0] });
+        } else {
+            res.json({ success: false });
+        }
 
-    if (rows.length) {
-
-        res.json({
-            success: true,
-            user: rows[0]
+    } catch (err) {
+        console.log("LOGIN ERROR:", err);
+        res.status(500).json({
+            error: err.message,
+            code: err.code
         });
-
-    } else {
-
-        res.json({
-            success: false
-        });
-
     }
-
 });
 
 /* ========================= INVENTORY ========================= */
@@ -518,4 +516,14 @@ app.post("/clear-logs", async (req, res) => {
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
+});
+
+app.get("/db-test", async (req, res) => {
+    try {
+        const [rows] = await db.query("SELECT 1");
+        res.json(rows);
+    } catch (err) {
+        console.log(err);
+        res.status(500).json(err);
+    }
 });
